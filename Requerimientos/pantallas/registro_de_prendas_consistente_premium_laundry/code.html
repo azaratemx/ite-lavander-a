@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Registro de Prendas | PREMIUM LAUNDRY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .damage-point {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .damage-point:hover {
+            transform: scale(1.5);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e4e2e4;
+            border-radius: 10px;
+        }
+        .card-elevation {
+            box-shadow: 0 4px 20px rgba(10, 25, 47, 0.04);
+            border: 1px solid #c5c6cd;
+        }
+        .transition-standard {
+            transition: all 300ms ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#1b1b1d",
+                      "on-secondary-container": "#606365",
+                      "on-tertiary-fixed": "#191c1d",
+                      "surface-container-high": "#eae7ea",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#efedef",
+                      "on-primary-fixed-variant": "#39475f",
+                      "surface": "#fbf9fb",
+                      "surface-tint": "#515f78",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e1e3e4",
+                      "surface-container-low": "#f5f3f5",
+                      "on-tertiary-container": "#828485",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "primary": "#000000",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#fbf9fb",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#191c1e",
+                      "tertiary-fixed-dim": "#c5c7c8",
+                      "tertiary": "#000000",
+                      "surface-variant": "#e4e2e4",
+                      "on-primary-fixed": "#0d1c32",
+                      "secondary-fixed": "#e1e3e5",
+                      "secondary": "#5c5f61",
+                      "on-tertiary-fixed-variant": "#454748",
+                      "inverse-primary": "#b9c7e4",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "tertiary-container": "#191c1d",
+                      "primary-container": "#0d1c32",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#444749",
+                      "outline": "#75777e",
+                      "on-surface-variant": "#44474d",
+                      "on-background": "#1b1b1d",
+                      "surface-bright": "#fbf9fb",
+                      "primary-fixed": "#d6e3ff",
+                      "on-primary-container": "#76849f",
+                      "primary-fixed-dim": "#b9c7e4",
+                      "inverse-on-surface": "#f2f0f2",
+                      "surface-container-highest": "#e4e2e4",
+                      "outline-variant": "#c5c6cd",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#303032",
+                      "secondary-container": "#dee0e2",
+                      "surface-dim": "#dbd9db"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "24px",
+                      "margin-mobile": "20px",
+                      "stack-sm": "12px",
+                      "margin-desktop": "64px",
+                      "stack-lg": "48px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "container-max": "1200px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Libre Caslon Text"],
+                      "label-md": ["Manrope"],
+                      "body-lg": ["Manrope"],
+                      "headline-lg-mobile": ["Libre Caslon Text"],
+                      "headline-lg": ["Libre Caslon Text"],
+                      "display-lg": ["Libre Caslon Text"],
+                      "label-sm": ["Manrope"],
+                      "body-md": ["Manrope"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar component (COMPONENTS_3) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container dark:bg-surface-container-highest border-r border-outline-variant dark:border-outline flex flex-col h-full py-stack-lg px-base z-50">
+<div class="px-base mb-stack-lg flex flex-col items-start">
+<img alt="Premium Laundry Logo" class="w-16 h-16 object-contain mb-stack-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXhyjcWoSxvxMrkIynfcUk-XRSnlFKQ1jKKwi6XM_6RVQ3t96lwvI3QN7IScSsGuTNR03edTe_M8zSEhSrb8qtQY-FHuYfFI1IMu-OLBiIaaQ_6dh4LnF3qWD9YCIWzQ_2_LyQzw8s7B6OwyE2p5t0Uns24FCzg7Kkh5Lb4duYFMmnXRqltiBvo_klDUxV2_YPOgF1TWF_zm6sha60V_-ushlatQZYWPf_ha-4O9s5uDEa1X3SHjVZ"/>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed font-bold leading-tight">PREMIUM LAUNDRY</h1>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-1">Servicio de Conserjería</p>
+</div>
+<nav class="flex-grow space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Panel</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-semibold transition-standard" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md text-label-md">Nuevo Pedido</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">local_laundry_service</span>
+<span class="font-label-md text-label-md">Pedidos</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Clientes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-stack-md">
+<button class="w-full bg-primary text-on-primary py-3 px-6 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 mb-stack-md">
+            Solicitar Recogida
+        </button>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<main class="ml-64 flex-grow min-h-screen bg-background">
+<!-- TopNavBar component (COMPONENTS_3) -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-dim shadow-sm flex justify-between items-center w-full px-margin-desktop py-base max-w-container-max mx-auto">
+<div class="flex items-center bg-surface-container px-4 py-2 rounded-full w-96 border border-outline-variant">
+<span class="material-symbols-outlined text-secondary mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md font-body-md placeholder:text-secondary" placeholder="Buscar pedidos o clientes..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-lg hover:opacity-90 transition-standard">
+                Nuevo Pedido
+            </button>
+<div class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv3DhA7ALa0TeHJ77sNTHWezBYNuWS05urg-TzmffvZZgYIPE9NiRe7s292q3MefhPvcM92oXL9BEkIvlLqvGZ-lTGV7Q1FJNTI9XERpKXN_VDuNyB4GX7rQvTXzfAQZhbnvGbQ6LpyRJ7F5ocJmpTP-Xskk2HIUSmDULkAMTKANIULbPvVbG0F6Pe4qCf0a1o2uKnBlGoMa3mcf1BELE9DrOQw0p70X8fbApqJS8kp1PCHLnce6Iz"/>
+</div>
+</div>
+</header>
+<div class="px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+<div class="mb-stack-lg border-b border-outline-variant pb-stack-md">
+<h1 class="font-headline-lg text-headline-lg text-primary">Registro de Prendas</h1>
+<p class="text-secondary font-body-lg mt-2">Identifique la categoría y documente el estado de cada prenda con precisión artesanal.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<!-- Left Column: Selection & Categories -->
+<div class="lg:col-span-4 space-y-stack-md">
+<section class="bg-white p-stack-md rounded-xl card-elevation">
+<h2 class="font-label-md text-label-md text-primary mb-stack-sm uppercase tracking-widest">Categoría de Prenda</h2>
+<div class="grid grid-cols-1 gap-3">
+<label class="flex items-center p-4 border-2 border-primary bg-primary-container/10 rounded-lg cursor-pointer transition-all">
+<input checked="" class="hidden" name="category" type="radio"/>
+<span class="material-symbols-outlined mr-3 text-primary" style="font-variation-settings: 'FILL' 1">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary">Camisa / Blusa</span>
+<span class="text-xs text-on-surface-variant">Algodón, Seda, Lino</span>
+</div>
+</label>
+<label class="flex items-center p-4 border border-outline-variant rounded-lg cursor-pointer transition-all hover:bg-surface-container-low group">
+<input class="hidden" name="category" type="radio"/>
+<span class="material-symbols-outlined mr-3 text-outline group-hover:text-primary">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary">Traje / Chaqueta</span>
+<span class="text-xs text-on-surface-variant">Lana, Mezcla, Estructurados</span>
+</div>
+</label>
+<label class="flex items-center p-4 border border-outline-variant rounded-lg cursor-pointer transition-all hover:bg-surface-container-low group">
+<input class="hidden" name="category" type="radio"/>
+<span class="material-symbols-outlined mr-3 text-outline group-hover:text-primary">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary">Vestido / Falda</span>
+<span class="text-xs text-on-surface-variant">Delicados, Gala, Casual</span>
+</div>
+</label>
+<label class="flex items-center p-4 border border-outline-variant rounded-lg cursor-pointer transition-all hover:bg-surface-container-low group">
+<input class="hidden" name="category" type="radio"/>
+<span class="material-symbols-outlined mr-3 text-outline group-hover:text-primary">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary">Otras Prendas</span>
+<span class="text-xs text-on-surface-variant">Abrigos, Accesorios, Punto</span>
+</div>
+</label>
+</div>
+</section>
+<section class="bg-white p-stack-md rounded-xl card-elevation">
+<h2 class="font-label-md text-label-md text-primary mb-stack-sm uppercase tracking-widest">Detalles Técnicos</h2>
+<div class="space-y-4">
+<div>
+<label class="font-label-sm text-label-sm text-secondary block mb-1">Material</label>
+<select class="w-full bg-white border-outline-variant rounded-lg focus:ring-0 focus:border-primary py-2 px-3 font-body-md text-on-surface">
+<option>Seda 100% Natural</option>
+<option>Algodón Egipcio</option>
+<option>Mezcla Sintética</option>
+<option>Lino</option>
+</select>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-secondary block mb-1">Color Predominante</label>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full border-2 border-primary bg-white"></button>
+<button class="w-8 h-8 rounded-full border border-outline-variant bg-gray-200"></button>
+<button class="w-8 h-8 rounded-full border border-outline-variant bg-black"></button>
+<button class="w-8 h-8 rounded-full border border-outline-variant bg-blue-900"></button>
+<button class="w-8 h-8 rounded-full border border-outline-variant" style="background-color: #F5F5DC;"></button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Evidence & Map -->
+<div class="lg:col-span-8 space-y-stack-md">
+<section class="bg-white p-stack-md rounded-xl card-elevation">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-primary">Evidencias y Daños</h2>
+<div class="flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Item #1: Camisa Blanca</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<!-- Diagram Section -->
+<div class="relative group">
+<div class="aspect-[4/5] bg-surface-container flex items-center justify-center rounded-lg overflow-hidden relative border border-outline-variant">
+<img class="max-h-[90%] opacity-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtRagXQvkj1aznr97L05igSHKiSvJERc7GzYmy8EgTvI590n5qnm7WgrvMs2vyayNPzsu1G5YLzKRYssZPR59Mj337EdyU4s0Q5aj9fmMPZHfMt6GJ1M_HCG3_rrN3gjLEBWM1IS8Nn-ureRX_ttRDF7gu9be_b9K83jKDfiadsprvpVv-KDD0W2yv6qGjztL_wm6dschkHQOq_X6W7Ob8Yk1T8KKZBHWU8dBQ2PB7K7__ushoMcuO"/>
+<!-- Damage Points Overlay -->
+<button class="damage-point absolute top-1/4 left-1/3 w-6 h-6 bg-error rounded-full flex items-center justify-center text-white text-[10px] font-bold" title="Mancha detectada">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+</button>
+<button class="damage-point absolute bottom-1/3 right-1/4 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white text-[10px] font-bold" title="Desgaste en puño">
+<span class="material-symbols-outlined text-sm">architecture</span>
+</button>
+<div class="absolute bottom-4 left-4 right-4 bg-white/80 backdrop-blur-sm p-3 rounded-lg border border-outline-variant text-[10px] uppercase tracking-widest text-center text-secondary">
+                                    Pulsa sobre el diagrama para marcar daños
+                                </div>
+</div>
+</div>
+<!-- Documentation Form -->
+<div class="space-y-stack-md">
+<div>
+<label class="font-label-md text-label-md text-primary block mb-3">Tipo de Incidencia</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 bg-error-container text-on-error-container rounded-lg font-label-sm border border-transparent hover:border-error transition-all">
+                                        Mancha
+                                    </button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant rounded-lg font-label-sm border border-transparent hover:border-primary transition-all">
+                                        Descosido
+                                    </button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant rounded-lg font-label-sm border border-transparent hover:border-primary transition-all">
+                                        Desgaste
+                                    </button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant rounded-lg font-label-sm border border-transparent hover:border-primary transition-all">
+                                        Botón Faltante
+                                    </button>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-primary block mb-3">Fotografías de Evidencia</label>
+<div class="grid grid-cols-3 gap-3">
+<div class="aspect-square bg-surface-container border-2 border-dashed border-outline-variant rounded-lg flex flex-col items-center justify-center cursor-pointer hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">add_a_photo</span>
+<span class="text-[10px] text-outline mt-1 font-bold">FRONTAL</span>
+</div>
+<div class="aspect-square bg-surface-container border-2 border-dashed border-outline-variant rounded-lg flex flex-col items-center justify-center cursor-pointer hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">add_a_photo</span>
+<span class="text-[10px] text-outline mt-1 font-bold">DETALLE</span>
+</div>
+<div class="aspect-square bg-surface-container border-2 border-dashed border-outline-variant rounded-lg flex flex-col items-center justify-center cursor-pointer hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">add_a_photo</span>
+<span class="text-[10px] text-outline mt-1 font-bold">ETIQUETA</span>
+</div>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-primary block mb-1">Anotaciones del Especialista</label>
+<textarea class="w-full bg-white border border-outline-variant rounded-lg focus:ring-0 focus:border-primary p-3 font-body-md text-on-surface text-sm" placeholder="Describa el estado detallado o requerimientos especiales de tratamiento..." rows="4"></textarea>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Footer -->
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 py-stack-md">
+<button class="w-full md:w-auto flex items-center justify-center gap-2 px-8 py-3 border border-primary text-primary rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-all group">
+<span class="material-symbols-outlined group-hover:rotate-90 transition-transform">add</span>
+                        Agregar Otra Prenda
+                    </button>
+<div class="flex gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-8 py-3 text-secondary font-label-md hover:underline decoration-1 underline-offset-4">Cancelar</button>
+<button class="flex-1 md:flex-none px-12 py-3 bg-primary text-on-primary rounded-lg font-label-md hover:opacity-90 shadow-lg shadow-primary/10 active:scale-[0.98] transition-all">
+                            Finalizar Registro
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="bg-surface-container-low py-stack-md border-t border-outline-variant mt-auto">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center text-on-tertiary-fixed-variant">
+<span class="text-xs uppercase tracking-widest font-semibold opacity-60">© 2024 Premium Laundry Concierge</span>
+<div class="flex gap-6">
+<a class="text-xs hover:text-primary transition-colors" href="#">Términos de Servicio</a>
+<a class="text-xs hover:text-primary transition-colors" href="#">Protocolo de Cuidado</a>
+</div>
+</div>
+</footer>
+</main>
+<script>
+    // Micro-interactions
+    const damagePoints = document.querySelectorAll('.damage-point');
+    damagePoints.forEach(point => {
+        point.addEventListener('click', () => {
+            point.classList.toggle('ring-4');
+            point.classList.toggle('ring-primary/20');
+        });
+    });
+
+    // Category selection visual feedback
+    const categoryLabels = document.querySelectorAll('input[name="category"]');
+    categoryLabels.forEach(input => {
+        input.addEventListener('change', () => {
+            document.querySelectorAll('input[name="category"]').forEach(i => {
+                const parent = i.parentElement;
+                parent.classList.remove('border-primary', 'bg-primary-container/10', 'border-2');
+                parent.classList.add('border-outline-variant', 'border');
+                const icon = parent.querySelector('.material-symbols-outlined');
+                icon.style.fontVariationSettings = "'FILL' 0";
+                icon.classList.replace('text-primary', 'text-outline');
+                parent.querySelector('.font-label-md').classList.replace('text-primary', 'text-secondary');
+            });
+            
+            if(input.checked) {
+                const parent = input.parentElement;
+                parent.classList.add('border-primary', 'bg-primary-container/10', 'border-2');
+                parent.classList.remove('border-outline-variant', 'border');
+                const icon = parent.querySelector('.material-symbols-outlined');
+                icon.style.fontVariationSettings = "'FILL' 1";
+                icon.classList.replace('text-outline', 'text-primary');
+                parent.querySelector('.font-label-md').classList.replace('text-secondary', 'text-primary');
+            }
+        });
+    });
+</script>
+</body></html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resumen de Pedido | PREMIUM LAUNDRY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1b1b1d",
+                        "on-secondary-container": "#606365",
+                        "on-tertiary-fixed": "#191c1d",
+                        "surface-container-high": "#eae7ea",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#efedef",
+                        "on-primary-fixed-variant": "#39475f",
+                        "surface": "#fbf9fb",
+                        "surface-tint": "#515f78",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e1e3e4",
+                        "surface-container-low": "#f5f3f5",
+                        "on-tertiary-container": "#828485",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9fb",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#191c1e",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "tertiary": "#000000",
+                        "surface-variant": "#e4e2e4",
+                        "on-primary-fixed": "#0d1c32",
+                        "secondary-fixed": "#e1e3e5",
+                        "secondary": "#5c5f61",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "inverse-primary": "#b9c7e4",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "tertiary-container": "#191c1d",
+                        "primary-container": "#0d1c32",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#444749",
+                        "outline": "#75777e",
+                        "on-surface-variant": "#44474d",
+                        "on-background": "#1b1b1d",
+                        "surface-bright": "#fbf9fb",
+                        "primary-fixed": "#d6e3ff",
+                        "on-primary-container": "#76849f",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "inverse-on-surface": "#f2f0f2",
+                        "surface-container-highest": "#e4e2e4",
+                        "outline-variant": "#c5c6cd",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#303032",
+                        "secondary-container": "#dee0e2",
+                        "surface-dim": "#dbd9db"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "margin-mobile": "20px",
+                        "stack-sm": "12px",
+                        "margin-desktop": "64px",
+                        "stack-lg": "48px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Libre Caslon Text"],
+                        "label-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Libre Caslon Text"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "label-sm": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #fbf9fb; color: #1b1b1d; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .luxury-shadow {
+            box-shadow: 0 10px 40px -10px rgba(10, 25, 47, 0.04);
+        }
+        .card-elevation {
+            box-shadow: 0 4px 20px rgba(10, 25, 47, 0.04);
+            border: 1px solid #c5c6cd;
+        }
+        .transition-standard {
+            transition: all 300ms ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- SideNavBar from COMPONENTS_3 -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container dark:bg-surface-container-highest border-r border-outline-variant dark:border-outline flex flex-col h-full py-stack-lg px-base z-50">
+<div class="px-base mb-stack-lg flex flex-col items-start">
+<img alt="Premium Laundry Logo" class="w-16 h-16 object-contain mb-stack-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXhyjcWoSxvxMrkIynfcUk-XRSnlFKQ1jKKwi6XM_6RVQ3t96lwvI3QN7IScSsGuTNR03edTe_M8zSEhSrb8qtQY-FHuYfFI1IMu-OLBiIaaQ_6dh4LnF3qWD9YCIWzQ_2_LyQzw8s7B6OwyE2p5t0Uns24FCzg7Kkh5Lb4duYFMmnXRqltiBvo_klDUxV2_YPOgF1TWF_zm6sha60V_-ushlatQZYWPf_ha-4O9s5uDEa1X3SHjVZ"/>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed font-bold leading-tight">PREMIUM LAUNDRY</h1>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-1">Servicio de Conserjería</p>
+</div>
+<nav class="flex-grow space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Panel</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-semibold transition-standard" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md text-label-md">Nuevo Pedido</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">local_laundry_service</span>
+<span class="font-label-md text-label-md">Pedidos</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Clientes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-stack-md">
+<button class="w-full bg-primary text-on-primary py-3 px-6 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 mb-stack-md">
+                Solicitar Recogida
+            </button>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar from COMPONENTS_3 -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-dim shadow-sm flex justify-between items-center w-full px-margin-desktop py-base max-w-container-max mx-auto">
+<div class="flex items-center bg-surface-container px-4 py-2 rounded-full w-96 border border-outline-variant">
+<span class="material-symbols-outlined text-secondary mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md font-body-md placeholder:text-secondary" placeholder="Buscar pedidos o clientes..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-lg hover:opacity-90 transition-standard">
+                    Nuevo Pedido
+                </button>
+<div class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpR438dARrH1s3a9Sj2qiqJFO3yF57eFNsXM5LLkBbJN65yO_qtZs-v6gfLfWYITo6iDbsznjyAu1Zy_milrWABClmNtuJLxNWm83mlOky7M_ssROmQuUvlf04yZMEmgp6dqHZoqKOskYWY-66AozvuBSZiKuQRedFZe7sqRjOWcmiDMwOPVxM4ws_ws-ZrXEjFgOdTnQsPLpcQZh5ufxmW0QwKoUZVz2oHnQT24cPCLdK2S1tWOWb"/>
+</div>
+</div>
+</header>
+<div class="px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+<div class="mb-stack-lg">
+<h1 class="font-headline-lg text-headline-lg mb-2">Resumen y Personalización</h1>
+<p class="text-on-surface-variant font-body-md">Personalice su experiencia de cuidado y confirme los detalles finales de su pedido.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Services & Delivery -->
+<div class="lg:col-span-8 space-y-stack-lg">
+<!-- Delivery & Schedule Section -->
+<section class="bg-white border border-outline-variant rounded-xl p-8 card-elevation">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">local_shipping</span>
+<h2 class="font-headline-md text-headline-md">Entrega a Domicilio</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="space-y-4">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Fecha de Recogida</label>
+<div class="relative">
+<input class="w-full p-4 bg-surface border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 transition-all font-body-md rounded-t-lg" type="date" value="2023-11-24"/>
+</div>
+</div>
+<div class="space-y-4">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Ventana de Horario</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="p-3 border border-primary bg-primary-container text-on-primary-container rounded-lg font-label-md text-center text-sm transition-all">09:00 - 11:00</button>
+<button class="p-3 border border-outline-variant hover:border-primary rounded-lg font-label-md text-center text-sm transition-all">14:00 - 16:00</button>
+<button class="p-3 border border-outline-variant hover:border-primary rounded-lg font-label-md text-center text-sm transition-all">16:00 - 18:00</button>
+<button class="p-3 border border-outline-variant hover:border-primary rounded-lg font-label-md text-center text-sm transition-all">18:00 - 20:00</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Additional Services -->
+<section class="space-y-6">
+<h2 class="font-headline-md text-headline-md px-2">Servicios Exclusivos</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Fragrance Option -->
+<div class="md:col-span-2 group relative overflow-hidden bg-white border border-outline-variant rounded-xl p-8 card-elevation transition-all hover:border-primary cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-full">
+<span class="material-symbols-outlined text-primary text-2xl">sanitizer</span>
+</div>
+<input checked="" class="w-6 h-6 text-primary border-outline-variant rounded focus:ring-primary" type="checkbox"/>
+</div>
+<h3 class="font-headline-md text-xl mb-2">Fragancias de Autor</h3>
+<p class="text-on-surface-variant text-sm mb-6">Elija un aroma exclusivo para sus prendas: Lino Blanco, Lavanda Real o Cedro Japonés.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-1 bg-primary text-white rounded-full text-xs font-label-md">Lino Blanco</span>
+<span class="px-4 py-1 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-label-md hover:bg-secondary-container transition-colors">Lavanda Real</span>
+<span class="px-4 py-1 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-label-md hover:bg-secondary-container transition-colors">Cedro Japonés</span>
+</div>
+</div>
+<!-- Gift Wrap Option -->
+<div class="group relative overflow-hidden bg-white border border-outline-variant rounded-xl p-8 card-elevation transition-all hover:border-primary cursor-pointer flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-full">
+<span class="material-symbols-outlined text-primary text-2xl">featured_seasonal_and_gifts</span>
+</div>
+<input class="w-6 h-6 text-primary border-outline-variant rounded focus:ring-primary" type="checkbox"/>
+</div>
+<h3 class="font-headline-md text-xl mb-2">Empaque de Regalo</h3>
+<p class="text-on-surface-variant text-sm">Presentación en caja artesanal de seda y papel de arroz.</p>
+</div>
+<div class="mt-6 text-primary font-bold text-lg">+ €15.00</div>
+</div>
+<!-- Special Care Chip -->
+<div class="md:col-span-3 flex items-center justify-between bg-surface-container border border-outline-variant border-dashed rounded-xl p-6 transition-all hover:bg-white">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">verified</span>
+<div>
+<p class="font-label-md text-primary">Seguro Premium Incluido</p>
+<p class="text-xs text-on-surface-variant">Protección total para prendas de alta costura hasta €5,000.</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary uppercase">Cortesía</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary -->
+<aside class="lg:col-span-4 sticky top-24">
+<div class="bg-white border border-outline-variant rounded-xl p-8 card-elevation">
+<h2 class="font-headline-md text-headline-md mb-8">Resumen detallado</h2>
+<div class="space-y-6 mb-8 border-b border-outline-variant pb-8">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-md">Limpieza en Seco (4)</p>
+<p class="text-xs text-on-surface-variant">Trajes y Vestidos de Seda</p>
+</div>
+<span class="font-body-md">€84.00</span>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-md">Lavandería Premium (12)</p>
+<p class="text-xs text-on-surface-variant">Algodón Egipcio y Lino</p>
+</div>
+<span class="font-body-md">€42.00</span>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-md">Fragancias de Autor</p>
+<p class="text-xs text-on-surface-variant">Lino Blanco</p>
+</div>
+<span class="font-body-md">€0.00</span>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between text-on-surface-variant text-sm">
+<span>Subtotal</span>
+<span>€126.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant text-sm">
+<span>Recogida y Entrega</span>
+<span>€15.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant text-sm">
+<span>Impuestos (21% IVA)</span>
+<span>€29.61</span>
+</div>
+</div>
+<div class="flex justify-between items-end mb-10">
+<span class="font-headline-md text-lg">Total Pedido</span>
+<div class="text-right">
+<span class="block text-3xl font-headline-md font-bold text-primary">€170.61</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-5 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all duration-200 shadow-xl shadow-primary/10 flex items-center justify-center gap-2">
+                            Confirmar Pedido
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="mt-6 text-center text-xs text-on-surface-variant">
+                            Al confirmar, acepta nuestros <a class="underline" href="#">Términos de Servicio Especializados</a>.
+                        </p>
+</div>
+<!-- Assistance Card -->
+<div class="mt-gutter p-6 bg-secondary-container/30 rounded-xl border border-outline-variant flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">support_agent</span>
+</div>
+<div>
+<p class="font-label-md text-sm">¿Necesita asistencia?</p>
+<p class="text-xs text-on-surface-variant">Su conserje personal está disponible.</p>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction for fragrance chips
+        document.querySelectorAll('.flex.flex-wrap.gap-2 span').forEach(chip => {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.flex.flex-wrap.gap-2 span').forEach(c => {
+                    c.classList.remove('bg-primary', 'text-white');
+                    c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                this.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                this.classList.add('bg-primary', 'text-white');
+            });
+        });
+
+        // Simple button active state scale
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-[0.98]'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-[0.98]'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-[0.98]'));
+        });
+    </script>
+</body></html>

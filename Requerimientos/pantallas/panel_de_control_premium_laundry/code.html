@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Premium Laundry - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Libre+Caslon+Text:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container": "#efedef",
+                        "surface-container-low": "#f5f3f5",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#eae7ea",
+                        "inverse-on-surface": "#f2f0f2",
+                        "on-background": "#1b1b1d",
+                        "surface": "#fbf9fb",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#828485",
+                        "outline-variant": "#c5c6cd",
+                        "surface-tint": "#515f78",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "inverse-primary": "#b9c7e4",
+                        "background": "#fbf9fb",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-primary-container": "#76849f",
+                        "on-secondary-container": "#606365",
+                        "on-primary-fixed-variant": "#39475f",
+                        "on-surface-variant": "#44474d",
+                        "primary": "#000000",
+                        "surface-bright": "#fbf9fb",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#e1e3e5",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "primary-container": "#0d1c32",
+                        "outline": "#75777e",
+                        "tertiary": "#000000",
+                        "surface-dim": "#dbd9db",
+                        "on-primary-fixed": "#0d1c32",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#444749",
+                        "secondary-container": "#dee0e2",
+                        "on-tertiary-fixed": "#191c1d",
+                        "on-secondary-fixed": "#191c1e",
+                        "secondary": "#5c5f61",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#191c1d",
+                        "on-surface": "#1b1b1d",
+                        "surface-variant": "#e4e2e4",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "surface-container-highest": "#e4e2e4",
+                        "inverse-surface": "#303032"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1200px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "stack-lg": "48px",
+                        "margin-desktop": "64px",
+                        "stack-sm": "12px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "label-sm": ["Manrope"],
+                        "headline-md": ["Libre Caslon Text"],
+                        "headline-lg-mobile": ["Libre Caslon Text"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fbf9fb;
+            color: #1b1b1d;
+        }
+        .sidebar-active {
+            background-color: #0d1c32;
+            color: #d6e3ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-elevation {
+            box-shadow: 0 4px 20px rgba(10, 25, 47, 0.04);
+            border: 1px solid #c5c6cd;
+        }
+        .transition-standard {
+            transition: all 300ms ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container dark:bg-surface-container-highest border-r border-outline-variant dark:border-outline flex flex-col h-full py-stack-lg px-base z-50">
+<div class="px-base mb-stack-lg flex flex-col items-start">
+<img alt="Premium Laundry Logo" class="w-16 h-16 object-contain mb-stack-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXhyjcWoSxvxMrkIynfcUk-XRSnlFKQ1jKKwi6XM_6RVQ3t96lwvI3QN7IScSsGuTNR03edTe_M8zSEhSrb8qtQY-FHuYfFI1IMu-OLBiIaaQ_6dh4LnF3qWD9YCIWzQ_2_LyQzw8s7B6OwyE2p5t0Uns24FCzg7Kkh5Lb4duYFMmnXRqltiBvo_klDUxV2_YPOgF1TWF_zm6sha60V_-ushlatQZYWPf_ha-4O9s5uDEa1X3SHjVZ"/>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed font-bold leading-tight">PREMIUM LAUNDRY</h1>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-1">Servicio de Conserjería</p>
+</div>
+<nav class="flex-grow space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-semibold transition-standard" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Panel</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md text-label-md">Nuevo Pedido</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">local_laundry_service</span>
+<span class="font-label-md text-label-md">Pedidos</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Clientes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-stack-md">
+<button class="w-full bg-primary text-on-primary py-3 px-6 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 mb-stack-md">
+                Solicitar Recogida
+            </button>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-standard" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<main class="ml-64 min-h-screen">
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-dim shadow-sm flex justify-between items-center w-full px-margin-desktop py-base max-w-container-max mx-auto">
+<div class="flex items-center bg-surface-container px-4 py-2 rounded-full w-96 border border-outline-variant">
+<span class="material-symbols-outlined text-secondary mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md font-body-md placeholder:text-secondary" placeholder="Buscar pedidos o clientes..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-lg hover:opacity-90 transition-standard">
+                    Nuevo Pedido
+                </button>
+<div class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sophisticated headshot of a professional service manager in a minimalist office setting, soft natural lighting coming from a side window, emphasizing a clean and authoritative persona for a premium laundry service interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv3DhA7ALa0TeHJ77sNTHWezBYNuWS05urg-TzmffvZZgYIPE9NiRe7s292q3MefhPvcM92oXL9BEkIvlLqvGZ-lTGV7Q1FJNTI9XERpKXN_VDuNyB4GX7rQvTXzfAQZhbnvGbQ6LpyRJ7F5ocJmpTP-Xskk2HIUSmDULkAMTKANIULbPvVbG0F6Pe4qCf0a1o2uKnBlGoMa3mcf1BELE9DrOQw0p70X8fbApqJS8kp1PCHLnce6Iz"/>
+</div>
+</div>
+</header>
+<section class="px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+<div class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Bienvenido al Panel de Control Premium</h2>
+<p class="font-body-lg text-body-lg text-secondary">Gestionando la excelencia en el cuidado de prendas hoy.</p>
+</div>
+<div class="mt-4 md:mt-0">
+<span class="text-label-md font-label-md text-secondary-fixed bg-secondary-container px-4 py-2 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        24 de Mayo, 2024
+                    </span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<div class="bg-white p-stack-md rounded-xl card-elevation transition-standard hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<span class="p-3 bg-primary-fixed text-on-primary-fixed rounded-lg material-symbols-outlined">shopping_basket</span>
+<span class="text-label-sm font-label-sm text-secondary bg-surface-container px-2 py-1 rounded">+12% hoy</span>
+</div>
+<p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-1">Pedidos del día</p>
+<h3 class="font-headline-md text-headline-md font-bold">24</h3>
+</div>
+<div class="bg-white p-stack-md rounded-xl card-elevation transition-standard hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<span class="p-3 bg-secondary-fixed text-on-secondary-fixed rounded-lg material-symbols-outlined">sync</span>
+<span class="text-label-sm font-label-sm text-secondary bg-surface-container px-2 py-1 rounded">8 urgen</span>
+</div>
+<p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-1">Lavados en proceso</p>
+<h3 class="font-headline-md text-headline-md font-bold">18</h3>
+</div>
+<div class="bg-white p-stack-md rounded-xl card-elevation transition-standard hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<span class="p-3 bg-tertiary-fixed text-on-tertiary-fixed rounded-lg material-symbols-outlined">check_circle</span>
+<span class="text-label-sm font-label-sm text-secondary bg-surface-container px-2 py-1 rounded">Listo ruta</span>
+</div>
+<p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-1">Listos para entrega</p>
+<h3 class="font-headline-md text-headline-md font-bold">42</h3>
+</div>
+<div class="bg-white p-stack-md rounded-xl card-elevation transition-standard hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<span class="p-3 bg-primary-container text-on-primary-container rounded-lg material-symbols-outlined">payments</span>
+<span class="text-label-sm font-label-sm text-secondary bg-surface-container px-2 py-1 rounded">Récord mes</span>
+</div>
+<p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-1">Ingresos semanales</p>
+<h3 class="font-headline-md text-headline-md font-bold">€1,450.00</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<div class="lg:col-span-2 bg-white rounded-xl card-elevation overflow-hidden">
+<div class="p-stack-md border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-md text-headline-md text-primary">Órdenes Recientes</h4>
+<button class="text-label-md font-label-md text-primary border-b border-primary hover:opacity-70 transition-standard">Ver Todo</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="p-4 font-label-md text-label-md text-secondary uppercase tracking-widest">ID Pedido</th>
+<th class="p-4 font-label-md text-label-md text-secondary uppercase tracking-widest">Cliente</th>
+<th class="p-4 font-label-md text-label-md text-secondary uppercase tracking-widest">Servicio</th>
+<th class="p-4 font-label-md text-label-md text-secondary uppercase tracking-widest">Estado</th>
+<th class="p-4 font-label-md text-label-md text-secondary uppercase tracking-widest text-right">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 font-body-md text-primary">#ORD-9021</td>
+<td class="p-4 font-body-md text-primary">Elena Martínez</td>
+<td class="p-4">
+<span class="bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-secondary">Lavado en seco</span>
+</td>
+<td class="p-4">
+<span class="text-label-sm font-label-sm bg-primary-container text-on-primary-container px-3 py-1 rounded-full flex items-center w-fit gap-1">
+<span class="material-symbols-outlined text-[14px]">rotate_right</span> Procesando
+                                        </span>
+</td>
+<td class="p-4 font-body-md text-primary text-right font-bold">€45.50</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 font-body-md text-primary">#ORD-9019</td>
+<td class="p-4 font-body-md text-primary">Javier López</td>
+<td class="p-4">
+<span class="bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-secondary">Planchado</span>
+</td>
+<td class="p-4">
+<span class="text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full flex items-center w-fit gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Listo
+                                        </span>
+</td>
+<td class="p-4 font-body-md text-primary text-right font-bold">€18.20</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 font-body-md text-primary">#ORD-9015</td>
+<td class="p-4 font-body-md text-primary">Sofía Ricci</td>
+<td class="p-4">
+<span class="bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-secondary">Tintorería</span>
+</td>
+<td class="p-4">
+<span class="text-label-sm font-label-sm bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full flex items-center w-fit gap-1">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span> Entregado
+                                        </span>
+</td>
+<td class="p-4 font-body-md text-primary text-right font-bold">€125.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 font-body-md text-primary">#ORD-9012</td>
+<td class="p-4 font-body-md text-primary">Marcus Vahl</td>
+<td class="p-4">
+<span class="bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-secondary">Lavado Premium</span>
+</td>
+<td class="p-4">
+<span class="text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full flex items-center w-fit gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Listo
+                                        </span>
+</td>
+<td class="p-4 font-body-md text-primary text-right font-bold">€34.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="space-y-gutter">
+<div class="bg-primary-container text-on-primary-container p-stack-md rounded-xl card-elevation relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md text-primary-fixed mb-4">Acceso Rápido</h4>
+<p class="font-body-md text-body-md mb-stack-md opacity-80">Comienza un nuevo servicio ahora. Recogida en menos de 60 minutos garantizada.</p>
+<button class="w-full bg-primary-fixed text-on-primary-fixed py-3 rounded-lg font-bold flex items-center justify-center gap-3 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+                                Nuevo Pedido
+                            </button>
+</div>
+<div class="absolute -right-8 -bottom-8 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-[180px]">local_laundry_service</span>
+</div>
+</div>
+<div class="bg-white p-stack-md rounded-xl card-elevation">
+<h4 class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-stack-md border-b border-outline-variant pb-2">Estado de Maquinaria</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+<span class="font-body-md text-primary">L-01 (Activa)</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">42 min rest.</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 bg-green-500 rounded-full"></div>
+<span class="font-body-md text-primary">L-02 (Activa)</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">15 min rest.</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 bg-error rounded-full"></div>
+<span class="font-body-md text-primary">S-01 (Mantenimiento)</span>
+</div>
+<span class="text-label-sm font-label-sm text-error">Fuera serv.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-stack-lg grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="relative h-64 rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A macro photograph of high-end silk and cashmere fabrics neatly folded, neutral tones of cream and beige, studio lighting with soft shadows, illustrating the careful attention to detail of a luxury laundry service, high-end editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyNJYsOWf9f6gizFlymoNmoXxzUvfJZk9NDrhxCg4wVyPhBOPn-bEukNzwM9LNLUrq12at88utGUSgzhhf5yLuCdctQClcQll6eX--rwF3zvVnDeAkdNPnMNsCMrVHUL8MKwTuxOveWNCWXm_Lw1xgooM9j8GxR0BIUBsYOi92Foj851Sez4yk-W8hynFwPbi7RqTPmDgCkbwViSjTOuoEZy_B2WlSNXN7FjQnKkzNbMKQ4pOeRsxV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-stack-md">
+<div class="text-on-primary">
+<h5 class="font-headline-md text-headline-md">Cuidado Especial de Seda</h5>
+<p class="font-label-md text-label-md opacity-80">Nueva técnica de vaporización fría disponible.</p>
+</div>
+</div>
+</div>
+<div class="relative h-64 rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist interior of a modern dry cleaning facility, featuring high-end chrome machinery and pristine white walls, organized rows of hanging garments in protective covers, bright and airy lighting creating a sense of professional hygiene and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBISoRTuq-N2HK-gf5p-760V5wkx4hRPW2l1GpNWNeAsVtgisF3jVho7tN0M_Dq97mekkmz3lf8DWb0JiizC6BjfxqCGqR0GLnbsbDhIWjthaKsD8EWiP1-RsOi0BAWW1no5bBU5qHIeTbbXlDsxcqqSHNEejiIBgghtyDmPlJFPAzFpWX3HSMckjSptv8iEqo6WZoVTrGNqit5yBAYZ5ZkPUihVP3rVa8J-Bya-Ebba6J32ceJm9S6"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-stack-md">
+<div class="text-on-primary">
+<h5 class="font-headline-md text-headline-md">Logística Sostenible</h5>
+<p class="font-label-md text-label-md opacity-80">Rutas optimizadas para menor huella de carbono.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('.card-elevation').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>
