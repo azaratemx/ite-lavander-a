@@ -21,7 +21,6 @@ services:
     name: premium-laundry-web
     runtime: static
     plan: free
-    region: oregon
     buildCommand: npm install && npm run build -w frontend
     staticPublishPath: frontend/dist
     routes:
