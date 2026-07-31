@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" fill="none">
+  <rect width="400" height="520" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="72" height="22" stroke="#111111" stroke-width="1.2"/>
+  <text x="52" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#111111">ESCALA 1:5</text>
+
+  <!-- Collar -->
+  <path d="M168 78 L200 102 L232 78 L258 92 L248 128 L152 128 L142 92 Z" stroke="#111111" stroke-width="1.8" fill="#FFFFFF"/>
+  <path d="M168 78 L200 102 L232 78" stroke="#111111" stroke-width="1.2"/>
+  <path d="M175 128 L185 148 M225 128 L215 148" stroke="#111111" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <!-- Body -->
+  <path d="M152 128 L128 168 L118 430 L282 430 L272 168 L248 128 Z" stroke="#111111" stroke-width="1.8" fill="#FFFFFF"/>
+  <!-- Placket -->
+  <line x1="200" y1="148" x2="200" y2="430" stroke="#111111" stroke-width="1.2"/>
+  <line x1="188" y1="148" x2="188" y2="430" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <line x1="212" y1="148" x2="212" y2="430" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <!-- Buttons -->
+  <circle cx="200" cy="180" r="4" stroke="#111111" stroke-width="1.2" fill="#FFFFFF"/>
+  <circle cx="200" cy="230" r="4" stroke="#111111" stroke-width="1.2" fill="#FFFFFF"/>
+  <circle cx="200" cy="280" r="4" stroke="#111111" stroke-width="1.2" fill="#FFFFFF"/>
+  <circle cx="200" cy="330" r="4" stroke="#111111" stroke-width="1.2" fill="#FFFFFF"/>
+  <circle cx="200" cy="380" r="4" stroke="#111111" stroke-width="1.2" fill="#FFFFFF"/>
+  <!-- Side seams stitch -->
+  <path d="M132 190 L124 410" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <path d="M268 190 L276 410" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <!-- Hem -->
+  <line x1="118" y1="418" x2="282" y2="418" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+  <!-- Left sleeve -->
+  <path d="M128 168 L62 210 L78 292 L136 232 Z" stroke="#111111" stroke-width="1.8" fill="#FFFFFF"/>
+  <path d="M78 278 L132 226" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <!-- Right sleeve -->
+  <path d="M272 168 L338 210 L322 292 L264 232 Z" stroke="#111111" stroke-width="1.8" fill="#FFFFFF"/>
+  <path d="M322 278 L268 226" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+  <text x="200" y="492" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0.25em" fill="#111111">CAMISA</text>
+</svg>

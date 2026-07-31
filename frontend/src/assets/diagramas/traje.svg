@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" fill="none">
+  <rect width="400" height="520" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="72" height="22" stroke="#111111" stroke-width="1.2"/>
+  <text x="52" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#111111">ESCALA 1:5</text>
+
+  <!-- Jacket body + lapels -->
+  <path d="M150 70 L200 118 L250 70 L290 95 L278 290 L122 290 L110 95 Z" stroke="#111111" stroke-width="1.8" fill="#FFFFFF"/>
+  <path d="M200 118 L200 290" stroke="#111111" stroke-width="1.2"/>
+  <path d="M200 118 L162 210" stroke="#111111" stroke-width="1.4"/>
+  <path d="M200 118 L238 210" stroke="#111111" stroke-width="1.4"/>
+  <!-- Lapel folds -->
+  <path d="M162 210 L150 118" stroke="#111111" stroke-width="1"/>
+  <path d="M238 210 L250 118" stroke="#111111" stroke-width="1"/>
+  <!-- Pocket flaps -->
+  <rect x="138" y="220" width="36" height="14" stroke="#111111" stroke-width="1.2" fill="#FFFFFF"/>
+  <rect x="226" y="220" width="36" height="14" stroke="#111111" stroke-width="1.2" fill="#FFFFFF"/>
+  <!-- Buttons -->
+  <circle cx="188" cy="200" r="3.5" stroke="#111111" stroke-width="1.2" fill="#FFFFFF"/>
+  <circle cx="188" cy="235" r="3.5" stroke="#111111" stroke-width="1.2" fill="#FFFFFF"/>
+  <!-- Sleeve left -->
+  <path d="M110 95 L58 140 L72 230 L128 185 Z" stroke="#111111" stroke-width="1.8" fill="#FFFFFF"/>
+  <path d="M72 218 L124 178" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <!-- Sleeve right -->
+  <path d="M290 95 L342 140 L328 230 L272 185 Z" stroke="#111111" stroke-width="1.8" fill="#FFFFFF"/>
+  <path d="M328 218 L276 178" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <!-- Jacket hem stitch -->
+  <line x1="122" y1="280" x2="278" y2="280" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+  <!-- Trousers -->
+  <path d="M135 290 L128 455 L178 455 L200 340 L222 455 L272 455 L265 290 Z" stroke="#111111" stroke-width="1.8" fill="#FFFFFF"/>
+  <line x1="200" y1="290" x2="200" y2="340" stroke="#111111" stroke-width="1"/>
+  <path d="M145 310 L138 440" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <path d="M255 310 L262 440" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <line x1="128" y1="445" x2="178" y2="445" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <line x1="222" y1="445" x2="272" y2="445" stroke="#111111" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+  <text x="200" y="498" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0.25em" fill="#111111">TRAJE</text>
+</svg>

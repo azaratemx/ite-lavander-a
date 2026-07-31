@@ -1,0 +1,38 @@
+# Blueprint Render — Premium Laundry (prototipo recepción)
+# Dashboard → New → Blueprint → conectar este repo
+# Plan free: el API duerme tras ~15 min; disco efímero (SQLite se reseedea al arrancar).
+
+services:
+  - type: web
+    name: premium-laundry-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build -w backend
+    startCommand: npm run start -w backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: premium-laundry-web
+    runtime: static
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build -w frontend
+    staticPublishPath: frontend/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_URL
+        fromService:
+          name: premium-laundry-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL

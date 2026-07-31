@@ -4,7 +4,8 @@ alwaysApply: true
 
 <!-- SPECKIT START -->
 Project constitution: `.specify/memory/constitution.md` (Premium Laundry v1.0.0).
-Stack: React frontend + Node.js backend; design system Lujo y Pureza; Spanish domain language.
-For feature-specific tech choices, structure, and shell commands, read the current plan
-under `specs/*/plan.md` when present.
+Active plan: `specs/001-reception-flow/plan.md` (reception-flow).
+Stack: React + Vite + TypeScript frontend; Node.js + Express + SQLite backend.
+UI: Lujo y Pureza tokens + Screen refs (identificación, registro, resumen, confirmación).
+Exclude: `panel_de_control` (feature 2). Spanish domain language.
 <!-- SPECKIT END -->
